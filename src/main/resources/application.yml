@@ -1,0 +1,47 @@
+spring:
+  datasource:
+    # Doris连接配置（FE默认端口9030）
+    url: jdbc:mysql://localhost:9030/test_db?rewriteBatchedStatements=true&useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+
+    # Druid连接池优化配置[12](@ref)
+    druid:
+      initial-size: 20
+      min-idle: 20
+      max-active: 200
+      max-wait: 30000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: true
+      test-on-return: false
+      time-between-eviction-runs-millis: 30000
+      min-evictable-idle-time-millis: 300000
+      max-evictable-idle-time-millis: 600000
+      keep-alive: true
+      phy-timeout-millis: 1800000
+      remove-abandoned: true
+      remove-abandoned-timeout: 300
+
+# 自定义配置
+doris:
+  batch-size: 100000  # Stream Load批量大小（建议10万）
+  stream-load:
+    fe-host: localhost
+    fe-http-port: 8030  # FE HTTP端口
+    database: test_db
+    table: transaction_statement
+    username: root
+    password:
+    timeout: 600  # 超时时间(秒)
+    max-filter-ratio: 0.0  # 允许的错误率
+    parallel-fragment-exec-instance-num: 4  # 并行度
+# 禁用DDL自动执行
+spring.sql.init.mode: never
+
+# MyBatis Plus 配置
+mybatis-plus:
+  global-config:
+    enable-sql-runner: false
